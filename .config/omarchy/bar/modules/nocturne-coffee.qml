@@ -46,6 +46,7 @@ BarWidget {
     x: root.width - Style.bar.statusSlot * (root.awake ? 1 : 2 + root.activeCount)
     text: ""
     slotSize: Style.bar.statusSlot
+    height: root.height
     visible: root.awake || hover.hovered
     tooltipText: root.awake ? "Allow idle and sleep" : "Keep awake"
     onPressed: function(button) { if (button === Qt.LeftButton) root.toggle() }
@@ -55,6 +56,7 @@ BarWidget {
     x: root.width - Style.bar.statusSlot * (1 + root.activeCount)
     text: "󰄀"
     slotSize: Style.bar.statusSlot
+    height: root.height
     visible: hover.hovered
     tooltipText: "Screenshot"
     onPressed: function(button) { if (button === Qt.LeftButton && root.bar) root.bar.run("nocturne-capture-menu screenshot") }
@@ -64,6 +66,7 @@ BarWidget {
     x: root.width - Style.bar.statusSlot * (root.recording ? 1 + (root.awake ? 1 : 0) : 2 + root.activeCount + (root.awake ? 0 : 1))
     text: "󰻂"
     slotSize: Style.bar.statusSlot
+    height: root.height
     visible: root.recording || hover.hovered
     tooltipText: root.recording ? "Stop recording" : "Screen recording"
     onPressed: function(button) { if (button === Qt.LeftButton && root.bar) root.bar.run("nocturne-capture-menu recording") }

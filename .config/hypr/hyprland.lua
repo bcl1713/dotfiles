@@ -260,7 +260,25 @@ local closeWindowBind = hl.bind(mainMod .. " + W", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
+
+-- Omarchy-style universal copy/paste: terminals use Ctrl+Shift, other apps Ctrl.
+local function universal_clipboard(key)
+    return function()
+        local window = hl.get_active_window()
+        local class = ((window and window.class) or ""):lower()
+        local is_terminal = class == "kitty" or class:match("^nocturne%-") or class:match("^org%.omarchy%.") or class:match("^tui%.") or class == "alacritty" or class == "com.mitchellh.ghostty" or class == "foot" or class == "org.codeberg.dnkl.foot" or class == "wezterm"
+        local mods = is_terminal and "CTRL SHIFT" or "CTRL"
+        hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+        hl.timer(function()
+            hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+        end, { timeout = 50, type = "oneshot" })
+    end
+end
+hl.bind(mainMod .. " + C", universal_clipboard("C"))
+hl.bind(mainMod .. " + V", universal_clipboard("V"))
+hl.bind("PRINT", hl.dsp.exec_cmd("nocturne-screenshot"))
+hl.bind("ALT + PRINT", hl.dsp.exec_cmd("nocturne-record"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())

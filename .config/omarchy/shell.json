@@ -24,11 +24,13 @@
           "id": "omarchy.workspaces"
         }
       ],
-      "centerBegin": [],
+      "centerBegin": [
+        { "id": "nocturne-coffee", "type": "qml" }
+      ],
       "center": [
         {
           "id": "omarchy.clock",
-          "format": "ddd d MMM HH:mm"
+          "format": "yyyy-MM-dd HH:mm"
         }
       ],
       "centerEnd": [

@@ -35,7 +35,7 @@ hl.on("hyprland.start", function ()
 -- hl.exec_cmd(terminal)
 -- hl.exec_cmd("nm-applet")
   hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
-  hl.exec_cmd("omarchy-desktop-shell & swaybg -m fill -i /home/brian/Pictures/nocturne-tidal.svg")
+  hl.exec_cmd("env OMARCHY_STARTUP_NO_INTRO=1 OMARCHY_STARTUP_COVER_IMAGE=/home/brian/Pictures/nocturne-tidal.svg omarchy-desktop-shell & swaybg -m fill -i /home/brian/Pictures/nocturne-tidal.svg")
 end)
 
 -------------------------------

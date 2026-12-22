@@ -346,6 +346,12 @@ hl.window_rule({
     center = true,
 })
 
+-- Let Firefox enter fullscreen inside its existing tile.
+hl.window_rule({
+    match = { class = "^firefox$", float = false, modal = false },
+    fullscreen_state = "0 2",
+})
+
 local suppressMaximizeRule = hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
     name  = "suppress-maximize-events",

@@ -1,0 +1,9 @@
+[bar]
+background = "#181926"
+text = "#cdd6f4"
+active = "#7aa2f7"
+
+[popups]
+background = "#212333"
+text = "#cdd6f4"
+border = "#343852"

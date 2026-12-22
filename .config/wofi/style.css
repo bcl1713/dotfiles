@@ -1,50 +1,36 @@
-@import ".cache/wal/colors-waybar.css";
+/* Nocturne palette: compact, quiet surfaces and sapphire focus. */
+@define-color base #181926;
+@define-color surface #24283b;
+@define-color border #343852;
+@define-color text #cdd6f4;
+@define-color muted #939ab7;
+@define-color accent #7aa2f7;
 
-#window {
-  font-size: 12px;
-  font-family: "FiraCode Nerd Font";
-  background-color: @background;
-}
-
-#outer-box {
-  margin: 10px 10px 20px 10px;
-}
-
-#inner-box {
-  margin: 10px;
-}
-
-#entry {
-  padding: 5px 10px;
-  border-radius: 20px;
-}
-
-#entry #text {
-  padding: 0px 0px 0px 10px;
-  color: @color7;
-}
-
-#entry:selected {
-  background-color: @color4;
-}
-
-#entry:selected #text {
-  padding: 0px 0px 0px 10px;
-  color: @color0;
-}
-
-#input {
+window {
   background-color: transparent;
-  margin: 0px 5px 0px 20px;
-  color: @color7;
-  padding: 5px;
+  border: none;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  color: @text;
 }
-
-#image {
-  margin-left: 20px;
-  margin-right: 20px;
+#outer-box {
+  background-color: @base;
+  border: 1px solid @border;
+  border-radius: 10px;
+  padding: 12px;
 }
-
-#scroll {
-  margin: 0px;
+#input {
+  background-color: @surface;
+  color: @text;
+  border: 1px solid @border;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 0 0 8px 0;
+  box-shadow: none;
 }
+#input:focus { border-color: @accent; outline: none; }
+#scroll { margin: 0; }
+#entry { padding: 8px 10px; border-radius: 6px; color: @text; }
+#entry:selected { background-color: @surface; outline: none; }
+#text:selected { color: @text; }
+#img { margin-right: 10px; }

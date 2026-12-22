@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "idle": { "screensaver": 0, "lock": 0 },
+  "disabledPlugins": [
+    "omarchy.background", "omarchy.dock", "omarchy.notifications",
+    "omarchy.polkit", "omarchy.lock", "omarchy.idle", "omarchy.nightlight",
+    "omarchy.system-update", "omarchy.remote-session", "omarchy.local-models"
+  ],
+  "bar": {
+    "position": "top",
+    "background": "opaque",
+    "layout": {
+      "left": [{ "id": "omarchy.workspaces" }],
+      "centerBegin": [],
+      "center": [{ "id": "omarchy.clock", "format": "ddd  MMM d  HH:mm" }],
+      "centerEnd": [],
+      "right": [
+        { "id": "omarchy.tray" },
+        { "id": "omarchy.audio" },
+        { "id": "omarchy.network" },
+        { "id": "omarchy.power" }
+      ]
+    }
+  },
+  "plugins": []
+}

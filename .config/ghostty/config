@@ -1,4 +1,0 @@
-font-family = "FiraCode Nerd Font Mono"
-background-opacity = 0.9
-background-blur = 20
-keybind = shift+enter=text:\x1b\r

@@ -25,7 +25,8 @@
         }
       ],
       "centerBegin": [
-        { "id": "nocturne-coffee", "type": "qml" }
+        { "id": "nocturne-coffee", "type": "qml" },
+        { "id": "nocturne-capture", "type": "qml" }
       ],
       "center": [
         {

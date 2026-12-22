@@ -346,12 +346,6 @@ hl.window_rule({
     center = true,
 })
 
--- Open regular Firefox windows maximized, while keeping the bar visible.
-hl.window_rule({
-    match = { class = "^firefox$", float = false, modal = false },
-    maximize = true,
-})
-
 local suppressMaximizeRule = hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
     name  = "suppress-maximize-events",

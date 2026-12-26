@@ -352,6 +352,8 @@ hl.window_rule({
     name = "nocturne-hermes-hud",
     match = { class = "^hermes$", title = "^Hermes HUD$" },
     border_size = 0,
+    no_blur = true,
+    no_shadow = true,
     opacity = "1.0 override 1.0 override",
 })
 

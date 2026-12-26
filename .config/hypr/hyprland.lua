@@ -347,6 +347,31 @@ hl.window_rule({
     center = true,
 })
 
+-- Keep the HUD's invisible window frame from outlining its collapsed band.
+hl.window_rule({
+    name = "nocturne-hermes-hud",
+    match = { class = "^hermes$", title = "^Hermes HUD$" },
+    border_size = 0,
+    opacity = "1.0 override 1.0 override",
+})
+
+-- Once Hermes floats and pins a new HUD, park it at the top right. Moving it
+-- manually afterward is respected until that HUD window is closed.
+local placed_huds = {}
+local function place_hermes_hud(w)
+    if not w or w.class ~= "hermes" or w.title ~= "Hermes HUD" or not w.pinned or placed_huds[w.address] then return end
+    local m = w.monitor
+    if not m or not m.size or not m.scale or not w.size then return end
+    local x = m.position.x + math.max(0, m.size.width / m.scale - w.size.x - 20)
+    local y = m.position.y + (m.reserved.top or 0) + 20
+    hl.dispatch(hl.dsp.window.move({ window = w, x = math.floor(x), y = math.floor(y), relative = false }))
+    placed_huds[w.address] = true
+end
+hl.on("window.pin", place_hermes_hud)
+hl.on("window.title", place_hermes_hud)
+hl.on("window.open", place_hermes_hud)
+hl.on("window.close", function(w) if w then placed_huds[w.address] = nil end end)
+
 -- Let Firefox enter fullscreen inside its existing tile.
 hl.window_rule({
     match = { class = "^firefox$", float = false, modal = false },
